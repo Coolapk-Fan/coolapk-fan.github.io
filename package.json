@@ -1,0 +1,11 @@
+{
+  "name": "coolapk-wiki-pages",
+  "private": true,
+  "scripts": {
+    "build:wiki": "node scripts/build-wiki-site.js"
+  },
+  "dependencies": {
+    "markdown-it": "14.3.4",
+    "markdown-it-anchor": "9.2.0"
+  }
+}
