@@ -328,6 +328,36 @@ a:hover {
   border-radius: 24px;
 }
 
+.landing-previews {
+  padding: clamp(24px, 4vw, 38px);
+  background: var(--surface-container-low);
+  border-radius: 24px;
+}
+
+.article-preview-list {
+  display: grid;
+  gap: 12px;
+}
+
+.article-preview {
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--outline-variant);
+  border-radius: 16px;
+}
+
+.article-preview h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.article-preview p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
 .wiki-article {
   color: var(--on-surface-variant);
   overflow-wrap: anywhere;
