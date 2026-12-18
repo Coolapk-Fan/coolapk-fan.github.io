@@ -5,7 +5,7 @@
   let indexPromise;
   const loadIndex = () => {
     if (!indexPromise) {
-      indexPromise = fetch("/wiki/search-index.json").then((response) => {
+      indexPromise = fetch("/articles/search-index.json").then((response) => {
         if (!response.ok) throw new Error("Unable to load Wiki search index");
         return response.json();
       });

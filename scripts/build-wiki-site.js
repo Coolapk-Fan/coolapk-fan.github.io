@@ -5,9 +5,9 @@ const MarkdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 
 const repositoryRoot = path.resolve(__dirname, "..");
-const wikiOutput = path.join(repositoryRoot, "wiki");
+const wikiOutput = path.join(repositoryRoot, "articles");
 const sourceRoot = process.argv[2] ? path.resolve(process.argv[2]) : "";
-const publicWikiPath = "/wiki";
+const publicWikiPath = "/articles";
 const publicAssetsPath = "/site-assets";
 
 if (!sourceRoot || !fs.existsSync(sourceRoot)) {
@@ -45,6 +45,7 @@ for (const page of pages) {
   pagesByKey.set(normalizeTitle(`${page.title}.md`), page);
 }
 
+fs.rmSync(path.join(repositoryRoot, "wiki"), { recursive: true, force: true });
 fs.rmSync(wikiOutput, { recursive: true, force: true });
 fs.mkdirSync(path.join(wikiOutput, "pages"), { recursive: true });
 fs.mkdirSync(path.join(wikiOutput, "assets"), { recursive: true });
@@ -141,7 +142,7 @@ fs.writeFileSync(
 );
 copyMediaFiles(files);
 fs.writeFileSync(path.join(repositoryRoot, ".nojekyll"), "", "utf8");
-fs.writeFileSync(path.join(repositoryRoot, "index.html"), renderLanding(pages.length), "utf8");
+fs.writeFileSync(path.join(repositoryRoot, "index.html"), renderLanding(searchEntries), "utf8");
 
 console.log(`Generated ${pages.length} Wiki pages in ${wikiOutput}`);
 
@@ -351,8 +352,25 @@ function renderPage({ title, body, activeHref, home = false }) {
 </html>`;
 }
 
-function renderLanding(pageCount) {
-  const body = `<section class="landing-card"><span class="section-kicker">WELCOME BACK</span><h2>酷安维基，重新出发。</h2><p>一个人人可编辑的酷安百科全书。这里收录社区规范、产品知识、版本记录与酷安故事。</p><div class="landing-actions"><a class="button button-primary" href="${publicWikiPath}/">进入维基 <span aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/Coolapk-Fan/wiki/wiki">访问原始 Wiki</a></div><div class="landing-stats"><div><strong>${pageCount}</strong><span>篇 Wiki 页面</span></div><div><strong>定时</strong><span>自动同步更新</span></div><div><strong>开放</strong><span>社区共同维护</span></div></div></section><section class="landing-search"><div class="section-heading"><div><span class="section-kicker">FIND SOMETHING</span><h2>你想了解什么？</h2></div></div>${renderSearch()}</section><p class="landing-note">这是酷安维基的静态镜像站。编辑和贡献请前往 <a href="https://github.com/Coolapk-Fan/wiki/wiki">GitHub Wiki</a>。</p>`;
+function createExcerpt(text, maxLength) {
+  const characters = Array.from(text.trim());
+  if (characters.length <= maxLength) return characters.join("");
+  return `${characters.slice(0, maxLength).join("").trimEnd()}…`;
+}
+
+function renderArticlePreviews(entries) {
+  const previews = entries
+    .map(({ title, href, text }) => {
+      const excerpt =
+        createExcerpt(text, 180) || "暂时没有可预览的文本内容。";
+      return `<article class="article-preview"><h3><a href="${escapeHtml(href)}">${escapeHtml(title)}</a></h3><p>${escapeHtml(excerpt)}</p></article>`;
+    })
+    .join("");
+  return `<section class="landing-previews" id="article-previews"><div class="section-heading"><div><span class="section-kicker">ARTICLE PREVIEWS</span><h2>文章预览</h2></div><span class="page-count">${entries.length} 篇</span></div><div class="article-preview-list">${previews}</div></section>`;
+}
+
+function renderLanding(entries) {
+  const body = `<section class="landing-card"><span class="section-kicker">WELCOME BACK</span><h2>酷安维基，重新出发。</h2><p>一个人人可编辑的酷安百科全书。这里收录社区规范、产品知识、版本记录与酷安故事。</p><div class="landing-actions"><a class="button button-primary" href="${publicWikiPath}/">进入维基 <span aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/Coolapk-Fan/wiki/wiki">访问原始 Wiki</a></div><div class="landing-stats"><div><strong>${entries.length}</strong><span>篇 Wiki 页面</span></div><div><strong>定时</strong><span>自动同步更新</span></div><div><strong>开放</strong><span>社区共同维护</span></div></div></section><section class="landing-search"><div class="section-heading"><div><span class="section-kicker">FIND SOMETHING</span><h2>你想了解什么？</h2></div></div>${renderSearch()}</section>${renderArticlePreviews(entries)}<p class="landing-note">这是酷安维基的静态镜像站。编辑和贡献请前往 <a href="https://github.com/Coolapk-Fan/wiki/wiki">GitHub Wiki</a>。</p>`;
   const html = renderPage({
     title: "酷安维基",
     body,
