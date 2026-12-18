@@ -8,6 +8,7 @@ const repositoryRoot = path.resolve(__dirname, "..");
 const wikiOutput = path.join(repositoryRoot, "wiki");
 const sourceRoot = process.argv[2] ? path.resolve(process.argv[2]) : "";
 const publicWikiPath = "/wiki";
+const publicAssetsPath = "/site-assets";
 
 if (!sourceRoot || !fs.existsSync(sourceRoot)) {
   console.error("Usage: npm run build:wiki -- <path-to-cloned-wiki-repository>");
@@ -327,7 +328,7 @@ function renderPage({ title, body, activeHref, home = false }) {
   <meta name="theme-color" content="#18354b">
   <meta name="description" content="酷安维基 - 人人可编辑的酷安百科全书">
   <title>${safeTitle} - 酷安维基</title>
-  <link rel="stylesheet" href="${publicWikiPath}/assets/site.css">
+  <link rel="stylesheet" href="${publicAssetsPath}/site.css">
 </head>
 <body>
   <header class="site-header">
@@ -345,7 +346,7 @@ function renderPage({ title, body, activeHref, home = false }) {
       <footer class="site-footer"><p>本页面内容来自 <a href="https://github.com/Coolapk-Fan/wiki/wiki">Coolapk-Fan/wiki</a>，由 GitHub Actions 定期同步。</p><p class="copilot-credit">Generated with the assistance of GitHub Copilot.</p></footer>
     </section>
   </main>
-  <script src="${publicWikiPath}/assets/search.js" defer></script>
+  <script src="${publicAssetsPath}/search.js" defer></script>
 </body>
 </html>`;
 }
