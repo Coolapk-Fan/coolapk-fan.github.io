@@ -356,7 +356,7 @@ function renderPage({ title, body, activeHref, home = false }) {
 }
 
 function renderLanding(pageCount, homeContent) {
-  const body = `<section class="landing-card"><span class="section-kicker">WELCOME BACK</span><h2>酷安维基，重新出发。</h2><p>一个人人可编辑的酷安百科全书。这里收录社区规范、产品知识、版本记录与酷安故事。</p><div class="landing-actions"><a class="button button-primary" href="${publicWikiPath}/">进入维基 <span aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/Coolapk-Fan/wiki/wiki">访问原始 Wiki</a></div><div class="landing-stats"><div><strong>${pageCount}</strong><span>篇 Wiki 页面</span></div><div><strong>定时</strong><span>自动同步更新</span></div><div><strong>开放</strong><span>社区共同维护</span></div></div></section><div class="paper-card"><article class="wiki-article">${homeContent}</article></div><p class="landing-note">这是酷安维基的静态镜像站。编辑和贡献请前往 <a href="https://github.com/Coolapk-Fan/wiki/wiki">GitHub Wiki</a>。</p>`;
+  const body = `<section class="landing-card"><span class="section-kicker">WELCOME BACK</span><h2>酷安维基，重新出发。</h2><p>一个人人可编辑的酷安百科全书。这里收录社区规范、产品知识、版本记录与酷安故事。</p><div class="landing-actions"><a class="button button-primary" href="${publicWikiPath}/">进入维基 <span aria-hidden="true">→</span></a><a class="button button-secondary" href="https://github.com/Coolapk-Fan/wiki/wiki">访问原始 Wiki</a></div><div class="landing-stats"><div><strong>${pageCount}</strong><span>篇 Wiki 页面</span></div><div><strong>定时</strong><span>自动同步更新</span></div><div><strong>开放</strong><span>社区共同维护</span></div></div></section><div class="paper-card"><article class="wiki-article">${homeContent}</article></div>${renderFlagCounter()}<p class="landing-note">这是酷安维基的静态镜像站。编辑和贡献请前往 <a href="https://github.com/Coolapk-Fan/wiki/wiki">GitHub Wiki</a>。</p>`;
   const html = renderPage({
     title: "酷安维基",
     body,
@@ -367,4 +367,8 @@ function renderLanding(pageCount, homeContent) {
     `<section class="main-column landing-column">`,
   );
   return html;
+}
+
+function renderFlagCounter() {
+  return `<section class="paper-card flag-counter-card" aria-label="访问统计"><div class="flag-counter-heading"><span class="section-kicker">VISITOR STATS</span><h2>访问统计</h2></div><a href="https://info.flagcounter.com/rBk0" target="_blank" rel="noopener noreferrer"><img src="https://s05.flagcounter.com/count2/rBk0/bg_FFFFFF/txt_000000/border_CCCCCC/columns_4/maxflags_20/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a></section>`;
 }
