@@ -328,6 +328,25 @@ a:hover {
   border-radius: 24px;
 }
 
+.flag-counter-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.flag-counter-heading h2 {
+  margin: 2px 0 0;
+  color: var(--on-surface);
+  font-size: 18px;
+}
+
+.flag-counter-card img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 .wiki-article {
   color: var(--on-surface-variant);
   overflow-wrap: anywhere;
@@ -670,6 +689,12 @@ a:hover {
   .landing-search {
     padding: 20px;
     border-radius: 20px;
+  }
+
+  .flag-counter-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .directory-list,
